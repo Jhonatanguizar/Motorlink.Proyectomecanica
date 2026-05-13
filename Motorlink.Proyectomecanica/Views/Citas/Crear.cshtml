@@ -1,0 +1,67 @@
+﻿@model Motorlink.Proyectomecanica.Models.CrearCitaVM
+@{
+    ViewBag.Title = "Crear Cita";
+}
+
+<div class="content-area">
+    <div class="dashboard-card">
+        <div class="section-header">
+            <h1>Agendar nueva cita</h1>
+            @Html.ActionLink("Volver", "Index", "Citas", null, new { @class = "btn btn-secondary btn-sm" })
+        </div>
+
+        @using (Html.BeginForm("Crear", "Citas", FormMethod.Post, new { @class = "form-grid" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <!-- Fecha -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.FechaCita, "Fecha", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.FechaCita, "{0:yyyy-MM-dd}", new { type = "date", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.FechaCita, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Hora -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.HoraCita, "Hora", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.HoraCita, new { type = "time", placeholder = "09:30", @class = "form-control" })
+                <span class="hint">Formato HH:mm (24 h)</span>
+                @Html.ValidationMessageFor(m => m.HoraCita, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Estado -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.Estado, "Estado", new { @class = "control-label" })
+                @Html.DropDownListFor(m => m.Estado,
+                    new SelectList(new[] {
+                        new { V = "Cita",       T = "Cita" },
+                        new { V = "Completada", T = "Completada" },
+                        new { V = "Cancelada",  T = "Cancelada" }
+                    }, "V", "T", Model.Estado),
+                    new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Estado, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Vehículo -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.IdVehiculo, "ID Vehículo", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.IdVehiculo, new { type = "number", placeholder = "Ej. 12", min = "1", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.IdVehiculo, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Trabajador -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.IdTrabajador, "ID Trabajador", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.IdTrabajador, new { type = "number", placeholder = "Ej. 3", min = "1", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.IdTrabajador, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Botones -->
+            <div class="form-actions">
+                @Html.ActionLink("Cancelar", "Index", "Citas", null, new { @class = "btn btn-secondary" })
+                <button type="submit" class="btn btn-primary">Agendar cita</button>
+            </div>
+        }
+    </div>
+</div>
+

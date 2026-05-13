@@ -1,0 +1,85 @@
+﻿@model Motorlink.Proyectomecanica.Models.CrearHorarioTrabajoVM
+@{
+    ViewBag.Title = "Crear Horario";
+}
+
+<div class="content-area">
+    <div class="dashboard-card">
+        <div class="section-header">
+            <h1>Crear horario de trabajo</h1>
+            @Html.ActionLink("← Volver a horarios", "Index", "Horarios", null, new { @class = "btn btn-secondary btn-sm" })
+        </div>
+
+        @using (Html.BeginForm("Crear", "Horarios", FormMethod.Post, new { @class = "form-grid" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <!-- Trabajador -->
+            <div class="form-group full">
+                @Html.LabelFor(m => m.IdTrabajador, "ID Trabajador", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.IdTrabajador, new { type = "number", placeholder = "Ej. 5", min = "1", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.IdTrabajador, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Día de la semana -->
+            <div class="form-group full">
+                <label>Día de la semana <span class="required-star">*</span></label>
+                <div class="dias-grid">
+                    @{
+                        var dias = new List<string>
+                                {
+                            "Lunes", "Martes", "Miércoles", "Jueves",
+                            "Viernes", "Sábado", "Domingo"
+                        };
+                    }
+
+                    @foreach (var dia in dias)
+                    {
+                        string diaId = "dia_" + dia.Replace("á", "a").Replace("é", "e").Replace("í", "i").Replace("ó", "o").Replace("ú", "u");
+                        <div class="dia-item">
+                            <input type="radio"
+                                   name="DiaSemana"
+                                   id="@diaId"
+                                   value="@dia"
+                                   class="dia-option"
+                                   @(Model.DiaSemana == dia ? "checked" : "") />
+                            <label for="@diaId" class="dia-label">@dia.Substring(0, 3)</label>
+                        </div>
+                    }
+                </div>
+                @Html.ValidationMessageFor(m => m.DiaSemana, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Horas -->
+            <div class="form-row">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.HoraInicio, "Hora inicio", new { @class = "control-label" })
+                    @Html.TextBoxFor(m => m.HoraInicio, "{0:hh\\:mm}", new { type = "time", @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.HoraInicio, "", new { @class = "text-danger" })
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.HoraFin, "Hora fin", new { @class = "control-label" })
+                    @Html.TextBoxFor(m => m.HoraFin, "{0:hh\\:mm}", new { type = "time", @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.HoraFin, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <!-- Disponibilidad -->
+            <div class="form-group full">
+                @Html.CheckBoxFor(m => m.Disponible, new { id = "Disponible", style = "display:none" })
+                <div class="toggle-wrap" onclick="document.getElementById('Disponible').click()">
+                    <button type="button" class="toggle"></button>
+                    <span class="toggle-label">Marcar como disponible</span>
+                </div>
+                @Html.ValidationMessageFor(m => m.Disponible, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Botones -->
+            <div class="form-actions">
+                @Html.ActionLink("Cancelar", "Index", "Horarios", null, new { @class = "btn btn-secondary" })
+                <button type="submit" class="btn btn-primary">Crear horario</button>
+            </div>
+        }
+    </div>
+</div>
+

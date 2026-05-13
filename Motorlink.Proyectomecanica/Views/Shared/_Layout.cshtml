@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewBag.Title - MotorLink</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Tu CSS -->
+    <link rel="stylesheet" href="~/css/styles.css" />
+</head>
+
+<body class="d-flex" style="min-height:100vh; align-items:stretch">
+
+    @* ───────────────────────────────
+        SIDEBAR
+        ─────────────────────────────── *@
+    @if (Session["Rol"] != null)
+    {
+        int rolActual = Convert.ToInt32(Session["Rol"]);
+        string correo = Session["Correo"]?.ToString() ?? "";
+        string inicial = correo.Length > 0 ? correo.Substring(0, 1).ToUpper() : "U";
+        string rolNombre = rolActual == 3 ? "Administrador" : rolActual == 2 ? "Empleado" : "Cliente";
+
+        <aside class="bg-dark text-white p-3 sidebar">
+           <img src="~/Content/motorlinklogo.png"
+                alt="Motorlink"
+                style="height:40px; width:auto; object-fit:contain;"/>
+
+            <nav class="nav flex-column mb-4">
+
+                @* ADMIN *@
+                @if (rolActual == 3)
+                {
+                    <span class="text-uppercase small text-secondary mb-2">Principal</span>
+                    <a href="@Url.Action("Index","Dashadmin")" class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Dashadmin"?"active":"")">
+                        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                    </a>
+
+                    <span class="text-uppercase small text-secondary mt-3 mb-2">Gestión</span>
+                    <a href="@Url.Action("Index","Clientes")" class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Clientes"?"active":"")">
+                        <i class="bi bi-people me-2"></i> Clientes
+                    </a>
+                    <a href="@Url.Action("Index","Trabajadores")" class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Trabajadores"?"active":"")">
+                        <i class="bi bi-person-badge me-2"></i> Empleados
+                    </a>
+                    <a href="@Url.Action("Index","Horarios")" class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Horarios"?"active":"")">
+                        <i class="bi bi-calendar3 me-2"></i> Horarios
+                    </a>
+
+                    <span class="text-uppercase small text-secondary mt-3 mb-2">Operaciones</span>
+                    <a href="@Url.Action("Index","Inventarios")" class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Inventarios"?"active":"")">
+                        <i class="bi bi-box-seam me-2"></i> Inventario
+                    </a>
+                    <a href="@Url.Action("Index","Servicios")" class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Servicios"?"active":"")">
+                        <i class="bi bi-tools me-2"></i> Servicios
+                    </a>
+                }
+
+                @* EMPLEADO *@
+                @if (rolActual == 2)
+                {
+                    <span class="text-uppercase small text-secondary mb-2">Principal</span>
+                    <a href="@Url.Action("Index","Dashworker")" class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Dashworker"?"active":"")">
+                        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                    </a>
+
+                    <span class="text-uppercase small text-secondary mt-3 mb-2">Mi trabajo</span>
+                    <a href="@Url.Action("PorTrabajador","Horarios")" class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Horarios"?"active":"")">
+                        <i class="bi bi-calendar3 me-2"></i> Mi Horario
+                    </a>
+                    <a href="@Url.Action("Index","Citas")" class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Citas"?"active":"")">
+                        <i class="bi bi-clipboard2-check me-2"></i> Citas Asignadas
+                    </a>
+                    <a href="@Url.Action("Disponible","Inventarios")" class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Inventarios"?"active":"")">
+                        <i class="bi bi-box-seam me-2"></i> Inventario
+                    </a>
+                }
+
+                @* CLIENTE *@
+                @if (rolActual == 1)
+                {
+                    <span class="text-uppercase small text-secondary mb-2">Principal</span>
+                    <a href="@Url.Action("Index","Dashclient")" class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Dashclient"?"active":"")">
+                        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                    </a>
+
+                    <span class="text-uppercase small text-secondary mt-3 mb-2">Mis servicios</span>
+                    <a href="@Url.Action("Index","Citas")" class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Citas"?"active":"")">
+                        <i class="bi bi-calendar2-event me-2"></i> Mis Citas
+                    </a>
+                    <a href="@Url.Action("PorCliente","Vehiculos")", new { id = Session["IdUsuario"] } class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Vehiculos"?"active":"")">
+                        <i class="bi bi-car-front me-2"></i> Mis Vehículos
+                    </a>
+                    <a href="@Url.Action("PorCliente","Pagos")", new { id = Session["IdUsuario"] } class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Pagos"?"active":"")">
+                        <i class="bi bi-receipt me-2"></i> Mis Pagos
+                    </a>
+                    <a href="@Url.Action("PorUsuario","Notificaciones")", new { id = Session["IdUsuario"] } class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Notificaciones"?"active":"")">
+                        <i class="bi bi-bell me-2"></i> Notificaciones
+                    </a>
+                    <a href="@Url.Action("Editar","Clientes")", new { id = Session["IdUsuario"] } class="nav-link text-white @(ViewContext.RouteData.Values["controller"].ToString()=="Notificaciones"?"active":"")">
+                        <i class="bi bi-bell me-2"></i> Mi Perfil
+                    </a>
+
+
+
+                }
+            </nav>
+
+            <div class="mt-auto pt-3 border-top border-secondary">
+                <div class="d-flex align-items-center mb-2">
+                    <div class="rounded-circle bg-secondary text-white d-flex justify-content-center align-items-center" style="width:40px; height:40px;">
+                        @inicial
+                    </div>
+                    <div class="ms-2">
+                        <strong>@correo</strong><br />
+                        <span class="text-muted small">@rolNombre</span>
+                    </div>
+                </div>
+
+                <a href="@Url.Action("Logout","Sesiones")" class="text-danger fw-semibold">
+                    <i class="bi bi-box-arrow-left me-2"></i> Cerrar sesión
+                </a>
+            </div>
+        </aside>
+    }
+
+    @* ───────────────────────────────
+        CONTENIDO PRINCIPAL
+        ─────────────────────────────── *@
+    <main class="flex-grow-1 p-4" style="flex: 1 ; overflow-y:auto; min-height:100vh;">
+
+        @* TOPBAR *@
+        <header class="d-flex justify-content-between align-items mb-4">
+            <h4 class="fw-bold">@ViewBag.Title</h4>
+
+            <div class="d-flex gap-2">
+                @if (Convert.ToInt32(Session["Rol"]) == 1)
+                {
+                    <a href="@Url.Action("PorUsuario","Notificaciones")" class="btn btn-light">
+                        <i class="bi bi-bell"></i>
+                    </a>
+                }
+
+                <button class="btn btn-light" onclick="toggleFullscreen()">
+                    <i class="bi bi-fullscreen"></i>
+                </button>
+            </div>
+        </header>
+
+        @* ALERTAS *@
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success"><i class="bi bi-check-circle"></i> @TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger"><i class="bi bi-exclamation-circle"></i> @TempData["Error"]</div>
+        }
+
+
+        @RenderBody()
+
+        <footer class="mt-5 text-muted small d-flex justify-content-between">
+            <span>&copy; @DateTime.Now.Year MotorLink — Taller Mecánico</span>
+            <span>v1.0</span>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

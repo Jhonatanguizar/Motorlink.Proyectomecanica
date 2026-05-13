@@ -1,0 +1,87 @@
+﻿@model IEnumerable<Motorlink.Proyectomecanica.Models.vertodoinventario_Result>
+@{
+    ViewBag.Title = "Inventario";
+}
+
+<div class="content-area">
+    <div class="section-header">
+        <h1>Inventario</h1>
+        <p class="count-label">@Model.Count() productos registrados</p>
+        @Html.ActionLink("+ Nuevo producto", "Crear", "Inventarios", null, new { @class = "btn btn-primary btn-sm" })
+    </div>
+
+    <!-- Alertas -->
+    @if (TempData["Exito"] != null)
+    {
+        <div class="notification notification-success show">
+            @TempData["Exito"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="notification notification-error show">
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- Tabs -->
+    <div class="nav-tabs">
+        <a href="@Url.Action("Index", "Inventarios")" class="nav-tab active">Todo el inventario</a>
+        <a href="@Url.Action("Disponible", "Inventarios")" class="nav-tab">Disponible</a>
+    </div>
+
+    <!-- Tabla -->
+    <div class="dashboard-card">
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <svg width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+                    <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+                    <path d="M16 3H8l-2 4h12l-2-4z" />
+                </svg>
+                <p>No hay productos en el inventario.</p>
+            </div>
+        }
+        else
+        {
+            <table class="inventory-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Cantidad</th>
+                        <th>Unidad</th>
+                        <th>Precio costo</th>
+                        <th>Precio venta</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        bool low = p.cantidad_stock <= 5;
+                        <tr>
+                            <td>@p.id_inventario</td>
+                            <td>@p.nombre</td>
+                            <td title="@p.descripcion">@(p.descripcion ?? "—")</td>
+                            <td>
+                                @if (low)
+                                {
+                                    <span class="badge status-cancelado">Stock bajo (@p.cantidad_stock)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge status-completado">Stock OK (@p.cantidad_stock)</span>
+                                }
+                            </td>
+                            <td class="td-mono">@(p.unidad_medida ?? "—")</td>
+                            <td class="td-mono" style="color:var(--text-muted);">$@p.precio_costo.ToString("N2")</td>
+                            <td class="td-precio">$@p.precio_venta.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+

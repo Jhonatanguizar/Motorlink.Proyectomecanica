@@ -1,0 +1,996 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="tallermecanicoModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="actualizarhorario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+          <Parameter Name="dia_semana" Type="varchar" Mode="In" />
+          <Parameter Name="horai" Type="time" Mode="In" />
+          <Parameter Name="horaf" Type="time" Mode="In" />
+        </Function>
+        <Function Name="actualizarsucursl" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+          <Parameter Name="nombre" Type="varchar" Mode="In" />
+          <Parameter Name="idmuni" Type="int" Mode="In" />
+          <Parameter Name="direc" Type="varchar" Mode="In" />
+          <Parameter Name="horaent" Type="time" Mode="In" />
+          <Parameter Name="horacerr" Type="time" Mode="In" />
+          <Parameter Name="tel" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="agregarinventario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="idproveedor" Type="int" Mode="In" />
+          <Parameter Name="nombre" Type="varchar" Mode="In" />
+          <Parameter Name="descripcion" Type="text" Mode="In" />
+          <Parameter Name="stock" Type="int" Mode="In" />
+          <Parameter Name="precioc" Type="decimal" Mode="In" />
+          <Parameter Name="preciov" Type="decimal" Mode="In" />
+          <Parameter Name="unidadm" Type="int" Mode="In" />
+          <Parameter Name="stockmin" Type="int" Mode="In" />
+        </Function>
+        <Function Name="CerrarSesion" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdUsuario" Type="int" Mode="In" />
+          <Parameter Name="Mensaje" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="consultarvehiculos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="idcliente" Type="int" Mode="In" />
+        </Function>
+        <Function Name="crearcita" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="idcliente" Type="int" Mode="In" />
+          <Parameter Name="idvehiculo" Type="int" Mode="In" />
+          <Parameter Name="idtrabajador" Type="int" Mode="In" />
+          <Parameter Name="fechacita" Type="date" Mode="In" />
+          <Parameter Name="hora" Type="time" Mode="In" />
+          <Parameter Name="estado" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="crearinventario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="nombre" Type="varchar" Mode="In" />
+          <Parameter Name="desc" Type="varchar" Mode="In" />
+          <Parameter Name="cantidad" Type="int" Mode="In" />
+          <Parameter Name="precioc" Type="decimal" Mode="In" />
+          <Parameter Name="preciov" Type="decimal" Mode="In" />
+          <Parameter Name="unidadm" Type="int" Mode="In" />
+        </Function>
+        <Function Name="crearservicio" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="nombre" Type="varchar" Mode="In" />
+          <Parameter Name="descripcion" Type="text" Mode="In" />
+          <Parameter Name="precio" Type="decimal" Mode="In" />
+          <Parameter Name="tiempoest" Type="int" Mode="In" />
+        </Function>
+        <Function Name="eliminarinventario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="idinventario" Type="int" Mode="In" />
+        </Function>
+        <Function Name="pa_actualizarcliente" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+          <Parameter Name="nombre_completo" Type="varchar" Mode="In" />
+          <Parameter Name="telefono" Type="varchar" Mode="In" />
+          <Parameter Name="direccion" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="pa_actualizarinventario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+          <Parameter Name="marca" Type="varchar" Mode="In" />
+          <Parameter Name="num_serie" Type="varchar" Mode="In" />
+          <Parameter Name="color" Type="varchar" Mode="In" />
+          <Parameter Name="tipo_combustible" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="pa_actualizartrbajadores" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Id" Type="int" Mode="In" />
+          <Parameter Name="nombre" Type="varchar" Mode="In" />
+          <Parameter Name="apellidopaterno" Type="varchar" Mode="In" />
+          <Parameter Name="apellidomaterno" Type="varchar" Mode="In" />
+          <Parameter Name="telefono" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="pa_actualizarvehiculo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+          <Parameter Name="marca" Type="varchar" Mode="In" />
+          <Parameter Name="num_serie" Type="varchar" Mode="In" />
+          <Parameter Name="color" Type="varchar" Mode="In" />
+          <Parameter Name="tipo_combustible" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="pa_crear_cotizacion" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_cliente" Type="int" Mode="In" />
+          <Parameter Name="id_vehiculo" Type="int" Mode="In" />
+          <Parameter Name="descripcion" Type="text" Mode="In" />
+          <Parameter Name="total_estimado" Type="decimal" Mode="In" />
+          <Parameter Name="vigencia_dias" Type="int" Mode="In" />
+          <Parameter Name="aprobada_por" Type="int" Mode="In" />
+        </Function>
+        <Function Name="pa_crear_horario_trabajador" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_trabajador" Type="int" Mode="In" />
+          <Parameter Name="dia_semana" Type="varchar" Mode="In" />
+          <Parameter Name="hora_inicio" Type="time" Mode="In" />
+          <Parameter Name="hora_fin" Type="time" Mode="In" />
+          <Parameter Name="disponible" Type="binary" Mode="In" />
+        </Function>
+        <Function Name="pa_crearadministrador" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="nombre" Type="varchar" Mode="In" />
+          <Parameter Name="apellidop" Type="varchar" Mode="In" />
+          <Parameter Name="apellidom" Type="varchar" Mode="In" />
+          <Parameter Name="id_sucursal" Type="int" Mode="In" />
+        </Function>
+        <Function Name="pa_crearcliente" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="correo_electronico" Type="varchar" Mode="In" />
+          <Parameter Name="contrasena" Type="varchar" Mode="In" />
+          <Parameter Name="nombre_completo" Type="varchar" Mode="In" />
+          <Parameter Name="telefono" Type="varchar" Mode="In" />
+          <Parameter Name="direccion" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="pa_creartrabajador" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="correo_electronico" Type="varchar" Mode="In" />
+          <Parameter Name="contrasena" Type="varchar" Mode="In" />
+          <Parameter Name="nombre" Type="varchar" Mode="In" />
+          <Parameter Name="apellidopaterno" Type="varchar" Mode="In" />
+          <Parameter Name="apellidomaterno" Type="varchar" Mode="In" />
+          <Parameter Name="id_tipo_cargo" Type="varchar" Mode="In" />
+          <Parameter Name="pago" Type="decimal" Mode="In" />
+          <Parameter Name="telefono" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="pa_crearvehiculos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_cliente" Type="int" Mode="In" />
+          <Parameter Name="id_catalogo" Type="int" Mode="In" />
+          <Parameter Name="marca" Type="varchar" Mode="In" />
+          <Parameter Name="num_serie" Type="varchar" Mode="In" />
+          <Parameter Name="color" Type="varchar" Mode="In" />
+          <Parameter Name="Kilometraje" Type="int" Mode="In" />
+          <Parameter Name="anio" Type="date" Mode="In" />
+          <Parameter Name="tipo_combustible" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="paInciodesesion" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="correo" Type="varchar" Mode="In" />
+          <Parameter Name="contrasena" Type="varchar" Mode="In" />
+          <Parameter Name="rol" Type="int" Mode="InOut" />
+          <Parameter Name="idusuario" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="sp_ConsultarInventarioDisponible" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="buscar" Type="varchar" Mode="In" />
+          <Parameter Name="stock_minimo" Type="bit" Mode="In" />
+        </Function>
+        <Function Name="sp_CrearCita" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_cliente" Type="int" Mode="In" />
+          <Parameter Name="id_vehiculo" Type="int" Mode="In" />
+          <Parameter Name="id_trabajador" Type="int" Mode="In" />
+          <Parameter Name="fecha_cita" Type="date" Mode="In" />
+          <Parameter Name="hora_cita" Type="time" Mode="In" />
+          <Parameter Name="descripcion_servicio" Type="text" Mode="In" />
+          <Parameter Name="id_cotizacion" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_CrearOrdenTrabajo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_cliente" Type="int" Mode="In" />
+          <Parameter Name="id_vehiculo" Type="int" Mode="In" />
+          <Parameter Name="id_empleado" Type="int" Mode="In" />
+          <Parameter Name="diagnostico" Type="text" Mode="In" />
+          <Parameter Name="id_cotizacion" Type="int" Mode="In" />
+          <Parameter Name="kilometraje_ingreso" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_MarcarNotificacionLeida" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_notificacion" Type="int" Mode="In" />
+          <Parameter Name="id_usuario" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_ObtenerCitasPorFecha" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="fecha" Type="date" Mode="In" />
+          <Parameter Name="id_trabajador" Type="int" Mode="In" />
+          <Parameter Name="estado" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_ObtenerNotificacionesUsuario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_usuario" Type="int" Mode="In" />
+          <Parameter Name="solo_no_leidas" Type="bit" Mode="In" />
+          <Parameter Name="tipo" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_recalcular_total_orden" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_orden" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_SolicitarMaterialInventario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_orden" Type="int" Mode="In" />
+          <Parameter Name="id_inventario" Type="int" Mode="In" />
+          <Parameter Name="cantidad" Type="int" Mode="In" />
+          <Parameter Name="id_trabajador" Type="int" Mode="In" />
+        </Function>
+        <Function Name="todosloshorarios" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="vercliente" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="verhorariostrabajadores" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="idtrabajador" Type="int" Mode="In" />
+        </Function>
+        <Function Name="verhorariotrabajador" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="idt" Type="int" Mode="In" />
+        </Function>
+        <Function Name="verpagos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="idcliente" Type="int" Mode="In" />
+        </Function>
+        <Function Name="vertrabajadores" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="verunacita" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="veruncliente" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="verunhorario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="veruninventario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="verunsercvicios" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="veruntrabajador" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="vervehiculo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="vervehiculos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="idcliente" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="tallermecanicoModelStoreContainer" />
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="tallermecanicoModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="tallermecanicoEntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="actualizarhorario">
+            <Parameter Name="id" Mode="In" Type="Int32" />
+            <Parameter Name="dia_semana" Mode="In" Type="String" />
+            <Parameter Name="horai" Mode="In" Type="Time" />
+            <Parameter Name="horaf" Mode="In" Type="Time" />
+          </FunctionImport>
+          <FunctionImport Name="actualizarsucursl" ReturnType="Collection(String)">
+            <Parameter Name="id" Mode="In" Type="Int32" />
+            <Parameter Name="nombre" Mode="In" Type="String" />
+            <Parameter Name="idmuni" Mode="In" Type="Int32" />
+            <Parameter Name="direc" Mode="In" Type="String" />
+            <Parameter Name="horaent" Mode="In" Type="Time" />
+            <Parameter Name="horacerr" Mode="In" Type="Time" />
+            <Parameter Name="tel" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="agregarinventario" ReturnType="Collection(String)">
+            <Parameter Name="idproveedor" Mode="In" Type="Int32" />
+            <Parameter Name="nombre" Mode="In" Type="String" />
+            <Parameter Name="descripcion" Mode="In" Type="String" />
+            <Parameter Name="stock" Mode="In" Type="Int32" />
+            <Parameter Name="precioc" Mode="In" Type="Decimal" />
+            <Parameter Name="preciov" Mode="In" Type="Decimal" />
+            <Parameter Name="unidadm" Mode="In" Type="Int32" />
+            <Parameter Name="stockmin" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="CerrarSesion">
+            <Parameter Name="IdUsuario" Mode="In" Type="Int32" />
+            <Parameter Name="Mensaje" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="consultarvehiculos" ReturnType="Collection(tallermecanicoModel.consultarvehiculos_Result)">
+            <Parameter Name="idcliente" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="crearcita" ReturnType="Collection(String)">
+            <Parameter Name="idcliente" Mode="In" Type="Int32" />
+            <Parameter Name="idvehiculo" Mode="In" Type="Int32" />
+            <Parameter Name="idtrabajador" Mode="In" Type="Int32" />
+            <Parameter Name="fechacita" Mode="In" Type="DateTime" />
+            <Parameter Name="hora" Mode="In" Type="Time" />
+            <Parameter Name="estado" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="crearinventario" ReturnType="Collection(String)">
+            <Parameter Name="nombre" Mode="In" Type="String" />
+            <Parameter Name="desc" Mode="In" Type="String" />
+            <Parameter Name="cantidad" Mode="In" Type="Int32" />
+            <Parameter Name="precioc" Mode="In" Type="Decimal" />
+            <Parameter Name="preciov" Mode="In" Type="Decimal" />
+            <Parameter Name="unidadm" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="crearservicio" ReturnType="Collection(String)">
+            <Parameter Name="nombre" Mode="In" Type="String" />
+            <Parameter Name="descripcion" Mode="In" Type="String" />
+            <Parameter Name="precio" Mode="In" Type="Decimal" />
+            <Parameter Name="tiempoest" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="eliminarinventario" ReturnType="Collection(String)">
+            <Parameter Name="idinventario" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="pa_actualizarcliente">
+            <Parameter Name="id" Mode="In" Type="Int32" />
+            <Parameter Name="nombre_completo" Mode="In" Type="String" />
+            <Parameter Name="telefono" Mode="In" Type="String" />
+            <Parameter Name="direccion" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="pa_actualizarinventario">
+            <Parameter Name="id" Mode="In" Type="Int32" />
+            <Parameter Name="marca" Mode="In" Type="String" />
+            <Parameter Name="num_serie" Mode="In" Type="String" />
+            <Parameter Name="color" Mode="In" Type="String" />
+            <Parameter Name="tipo_combustible" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="pa_actualizartrbajadores" ReturnType="Collection(String)">
+            <Parameter Name="Id" Mode="In" Type="Int32" />
+            <Parameter Name="nombre" Mode="In" Type="String" />
+            <Parameter Name="apellidopaterno" Mode="In" Type="String" />
+            <Parameter Name="apellidomaterno" Mode="In" Type="String" />
+            <Parameter Name="telefono" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="pa_actualizarvehiculo">
+            <Parameter Name="id" Mode="In" Type="Int32" />
+            <Parameter Name="marca" Mode="In" Type="String" />
+            <Parameter Name="num_serie" Mode="In" Type="String" />
+            <Parameter Name="color" Mode="In" Type="String" />
+            <Parameter Name="tipo_combustible" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="pa_crear_cotizacion" ReturnType="Collection(String)">
+            <Parameter Name="id_cliente" Mode="In" Type="Int32" />
+            <Parameter Name="id_vehiculo" Mode="In" Type="Int32" />
+            <Parameter Name="descripcion" Mode="In" Type="String" />
+            <Parameter Name="total_estimado" Mode="In" Type="Decimal" />
+            <Parameter Name="vigencia_dias" Mode="In" Type="Int32" />
+            <Parameter Name="aprobada_por" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="pa_crear_horario_trabajador" ReturnType="Collection(String)">
+            <Parameter Name="id_trabajador" Mode="In" Type="Int32" />
+            <Parameter Name="dia_semana" Mode="In" Type="String" />
+            <Parameter Name="hora_inicio" Mode="In" Type="Time" />
+            <Parameter Name="hora_fin" Mode="In" Type="Time" />
+            <Parameter Name="disponible" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="pa_crearadministrador" ReturnType="Collection(String)">
+            <Parameter Name="nombre" Mode="In" Type="String" />
+            <Parameter Name="apellidop" Mode="In" Type="String" />
+            <Parameter Name="apellidom" Mode="In" Type="String" />
+            <Parameter Name="id_sucursal" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="pa_crearcliente" ReturnType="Collection(String)">
+            <Parameter Name="correo_electronico" Mode="In" Type="String" />
+            <Parameter Name="contrasena" Mode="In" Type="String" />
+            <Parameter Name="nombre_completo" Mode="In" Type="String" />
+            <Parameter Name="telefono" Mode="In" Type="String" />
+            <Parameter Name="direccion" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="pa_creartrabajador" ReturnType="Collection(String)">
+            <Parameter Name="correo_electronico" Mode="In" Type="String" />
+            <Parameter Name="contrasena" Mode="In" Type="String" />
+            <Parameter Name="nombre" Mode="In" Type="String" />
+            <Parameter Name="apellidopaterno" Mode="In" Type="String" />
+            <Parameter Name="apellidomaterno" Mode="In" Type="String" />
+            <Parameter Name="id_tipo_cargo" Mode="In" Type="String" />
+            <Parameter Name="pago" Mode="In" Type="Decimal" />
+            <Parameter Name="telefono" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="pa_crearvehiculos" ReturnType="Collection(String)">
+            <Parameter Name="id_cliente" Mode="In" Type="Int32" />
+            <Parameter Name="id_catalogo" Mode="In" Type="Int32" />
+            <Parameter Name="marca" Mode="In" Type="String" />
+            <Parameter Name="num_serie" Mode="In" Type="String" />
+            <Parameter Name="color" Mode="In" Type="String" />
+            <Parameter Name="Kilometraje" Mode="In" Type="Int32" />
+            <Parameter Name="anio" Mode="In" Type="DateTime" />
+            <Parameter Name="tipo_combustible" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="paInciodesesion" ReturnType="Collection(String)">
+            <Parameter Name="correo" Mode="In" Type="String" />
+            <Parameter Name="contrasena" Mode="In" Type="String" />
+            <Parameter Name="rol" Mode="InOut" Type="Int32" />
+            <Parameter Name="idusuario" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_ConsultarInventarioDisponible" ReturnType="Collection(tallermecanicoModel.sp_ConsultarInventarioDisponible_Result)">
+            <Parameter Name="buscar" Mode="In" Type="String" />
+            <Parameter Name="stock_minimo" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="sp_CrearCita" ReturnType="Collection(tallermecanicoModel.sp_CrearCita_Result)">
+            <Parameter Name="id_cliente" Mode="In" Type="Int32" />
+            <Parameter Name="id_vehiculo" Mode="In" Type="Int32" />
+            <Parameter Name="id_trabajador" Mode="In" Type="Int32" />
+            <Parameter Name="fecha_cita" Mode="In" Type="DateTime" />
+            <Parameter Name="hora_cita" Mode="In" Type="Time" />
+            <Parameter Name="descripcion_servicio" Mode="In" Type="String" />
+            <Parameter Name="id_cotizacion" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_CrearOrdenTrabajo" ReturnType="Collection(tallermecanicoModel.sp_CrearOrdenTrabajo_Result)">
+            <Parameter Name="id_cliente" Mode="In" Type="Int32" />
+            <Parameter Name="id_vehiculo" Mode="In" Type="Int32" />
+            <Parameter Name="id_empleado" Mode="In" Type="Int32" />
+            <Parameter Name="diagnostico" Mode="In" Type="String" />
+            <Parameter Name="id_cotizacion" Mode="In" Type="Int32" />
+            <Parameter Name="kilometraje_ingreso" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_MarcarNotificacionLeida" ReturnType="Collection(String)">
+            <Parameter Name="id_notificacion" Mode="In" Type="Int32" />
+            <Parameter Name="id_usuario" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_ObtenerCitasPorFecha" ReturnType="Collection(tallermecanicoModel.sp_ObtenerCitasPorFecha_Result)">
+            <Parameter Name="fecha" Mode="In" Type="DateTime" />
+            <Parameter Name="id_trabajador" Mode="In" Type="Int32" />
+            <Parameter Name="estado" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_ObtenerNotificacionesUsuario" ReturnType="Collection(tallermecanicoModel.sp_ObtenerNotificacionesUsuario_Result)">
+            <Parameter Name="id_usuario" Mode="In" Type="Int32" />
+            <Parameter Name="solo_no_leidas" Mode="In" Type="Boolean" />
+            <Parameter Name="tipo" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_recalcular_total_orden">
+            <Parameter Name="id_orden" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_SolicitarMaterialInventario" ReturnType="Collection(tallermecanicoModel.sp_SolicitarMaterialInventario_Result)">
+            <Parameter Name="id_orden" Mode="In" Type="Int32" />
+            <Parameter Name="id_inventario" Mode="In" Type="Int32" />
+            <Parameter Name="cantidad" Mode="In" Type="Int32" />
+            <Parameter Name="id_trabajador" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="todosloshorarios" ReturnType="Collection(tallermecanicoModel.todosloshorarios_Result)" />
+          <FunctionImport Name="vercliente" ReturnType="Collection(tallermecanicoModel.vercliente_Result)" />
+          <FunctionImport Name="verhorariostrabajadores" ReturnType="Collection(tallermecanicoModel.verhorariostrabajadores_Result)">
+            <Parameter Name="idtrabajador" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="verhorariotrabajador" ReturnType="Collection(tallermecanicoModel.verhorariotrabajador_Result)">
+            <Parameter Name="idt" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="verpagos" ReturnType="Collection(tallermecanicoModel.verpagos_Result)">
+            <Parameter Name="idcliente" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="vertrabajadores" ReturnType="Collection(tallermecanicoModel.vertrabajadores_Result)" />
+          <FunctionImport Name="verunacita" ReturnType="Collection(tallermecanicoModel.verunacita_Result)">
+            <Parameter Name="id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="veruncliente" ReturnType="Collection(tallermecanicoModel.veruncliente_Result)">
+            <Parameter Name="id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="verunhorario" ReturnType="Collection(tallermecanicoModel.verunhorario_Result)">
+            <Parameter Name="id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="veruninventario" ReturnType="Collection(tallermecanicoModel.veruninventario_Result)">
+            <Parameter Name="id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="verunsercvicios" ReturnType="Collection(tallermecanicoModel.verunsercvicios_Result)">
+            <Parameter Name="id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="veruntrabajador" ReturnType="Collection(tallermecanicoModel.veruntrabajador_Result)">
+            <Parameter Name="id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="vervehiculo" ReturnType="Collection(tallermecanicoModel.vervehiculo_Result)">
+            <Parameter Name="id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="vervehiculos" ReturnType="Collection(tallermecanicoModel.vervehiculos_Result)">
+            <Parameter Name="idcliente" Mode="In" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="consultarvehiculos_Result">
+          <Property Type="Int32" Name="id_vehiculo" Nullable="false" />
+          <Property Type="Int32" Name="Identificacion" Nullable="false" />
+          <Property Type="String" Name="Marca" Nullable="false" MaxLength="80" />
+          <Property Type="String" Name="Color" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Tipo_de_combustible" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="Numero_de_Serie" Nullable="true" MaxLength="17" />
+          <Property Type="String" Name="propietario" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="telefono_propietario" Nullable="true" MaxLength="13" />
+          <Property Type="String" Name="Tipo_de_Vehiculo" Nullable="true" MaxLength="10" />
+        </ComplexType>
+        <ComplexType Name="sp_ConsultarInventarioDisponible_Result">
+          <Property Type="Int32" Name="id_inventario" Nullable="false" />
+          <Property Type="String" Name="nombre" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="descripcion" Nullable="true" MaxLength="Max" />
+          <Property Type="Int32" Name="cantidad_stock" Nullable="false" />
+          <Property Type="Decimal" Name="precio_venta" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Int32" Name="stock_minimo" Nullable="false" />
+          <Property Type="String" Name="proveedor" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="unidad_medida" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="nivel_stock" Nullable="false" MaxLength="16" />
+        </ComplexType>
+        <ComplexType Name="sp_CrearCita_Result">
+          <Property Type="Int32" Name="id_cita" Nullable="true" />
+          <Property Type="String" Name="mensaje" Nullable="false" MaxLength="24" />
+        </ComplexType>
+        <ComplexType Name="sp_CrearOrdenTrabajo_Result">
+          <Property Type="Int32" Name="id_orden" Nullable="true" />
+          <Property Type="String" Name="mensaje" Nullable="false" MaxLength="36" />
+        </ComplexType>
+        <ComplexType Name="sp_ObtenerCitasPorFecha_Result">
+          <Property Type="Int32" Name="id_cita" Nullable="false" />
+          <Property Type="DateTime" Name="fecha_cita" Nullable="false" />
+          <Property Type="Time" Name="hora_cita" Nullable="false" />
+          <Property Type="String" Name="estado" Nullable="false" MaxLength="15" />
+          <Property Type="String" Name="cliente" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="telefono_cliente" Nullable="true" MaxLength="13" />
+          <Property Type="String" Name="vehiculo_marca" Nullable="false" MaxLength="80" />
+          <Property Type="String" Name="vehiculo_serie" Nullable="true" MaxLength="17" />
+          <Property Type="String" Name="trabajador_nombre" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="trabajador_apellido" Nullable="false" MaxLength="15" />
+        </ComplexType>
+        <ComplexType Name="sp_ObtenerNotificacionesUsuario_Result">
+          <Property Type="Int32" Name="id_notificacion" Nullable="false" />
+          <Property Type="String" Name="mensaje" Nullable="false" MaxLength="Max" />
+          <Property Type="DateTime" Name="fecha" Nullable="false" Precision="23" />
+          <Property Type="String" Name="tipo" Nullable="true" MaxLength="15" />
+          <Property Type="Binary" Name="leida" Nullable="false" MaxLength="1" />
+          <Property Type="String" Name="canal" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="estado" Nullable="false" MaxLength="8" />
+          <Property Type="Int32" Name="horas_transcurridas" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_SolicitarMaterialInventario_Result">
+          <Property Type="String" Name="mensaje" Nullable="false" MaxLength="32" />
+          <Property Type="Decimal" Name="subtotal" Nullable="true" Precision="10" Scale="2" />
+        </ComplexType>
+        <ComplexType Name="todosloshorarios_Result">
+          <Property Type="Int32" Name="id_horario" Nullable="false" />
+          <Property Type="Int32" Name="id_trabajador" Nullable="false" />
+          <Property Type="String" Name="dia_semana" Nullable="false" MaxLength="15" />
+          <Property Type="Time" Name="hora_inicio" Nullable="false" />
+          <Property Type="Time" Name="hora_fin" Nullable="false" />
+          <Property Type="Binary" Name="disponible" Nullable="false" MaxLength="1" />
+        </ComplexType>
+        <ComplexType Name="vercliente_Result">
+          <Property Type="Int32" Name="id_cliente" Nullable="false" />
+          <Property Type="Int32" Name="id_usuario" Nullable="false" />
+          <Property Type="String" Name="nombre_completo" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="telefono" Nullable="true" MaxLength="13" />
+          <Property Type="String" Name="direccion" Nullable="true" MaxLength="255" />
+          <Property Type="DateTime" Name="fecha_registro" Nullable="true" />
+          <Property Type="Boolean" Name="activo" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="verhorariostrabajadores_Result">
+          <Property Type="Int32" Name="id_horario" Nullable="false" />
+          <Property Type="String" Name="Nombre_Completo" Nullable="false" MaxLength="82" />
+          <Property Type="String" Name="Dia" Nullable="false" MaxLength="15" />
+          <Property Type="Time" Name="Entrada" Nullable="false" />
+          <Property Type="Time" Name="Salida" Nullable="false" />
+          <Property Type="String" Name="disponibilidad" Nullable="false" MaxLength="13" />
+          <Property Type="String" Name="Cargo" Nullable="false" MaxLength="25" />
+          <Property Type="String" Name="Telefono" Nullable="true" MaxLength="13" />
+          <Property Type="String" Name="sucursal" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="activo" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="verhorariotrabajador_Result">
+          <Property Type="Int32" Name="id_trabajador" Nullable="false" />
+          <Property Type="Int32" Name="id_usuario" Nullable="false" />
+          <Property Type="String" Name="nombre" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="apellidopaterno" Nullable="false" MaxLength="15" />
+          <Property Type="String" Name="apellidomaterno" Nullable="false" MaxLength="15" />
+          <Property Type="String" Name="id_tipo_cargo" Nullable="false" MaxLength="25" />
+          <Property Type="Decimal" Name="pago" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="telefono" Nullable="true" MaxLength="13" />
+          <Property Type="Int32" Name="id_especialidad" Nullable="true" />
+          <Property Type="Boolean" Name="activo" Nullable="false" />
+          <Property Type="Int32" Name="id_sucursal" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="verpagos_Result">
+          <Property Type="Int32" Name="Identificacion" Nullable="false" />
+          <Property Type="DateTime" Name="Fecha" Nullable="false" />
+          <Property Type="String" Name="Metodo_de_pago" Nullable="false" MaxLength="15" />
+          <Property Type="String" Name="Tipo_de_pago" Nullable="false" MaxLength="15" />
+          <Property Type="Decimal" Name="Monto" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="Saldo_pendiente" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="estatus" Nullable="false" MaxLength="15" />
+        </ComplexType>
+        <ComplexType Name="vertrabajadores_Result">
+          <Property Type="Int32" Name="id_trabajador" Nullable="false" />
+          <Property Type="Int32" Name="id_usuario" Nullable="false" />
+          <Property Type="String" Name="nombre" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="apellidopaterno" Nullable="false" MaxLength="15" />
+          <Property Type="String" Name="apellidomaterno" Nullable="false" MaxLength="15" />
+          <Property Type="String" Name="id_tipo_cargo" Nullable="false" MaxLength="25" />
+          <Property Type="Decimal" Name="pago" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="telefono" Nullable="true" MaxLength="13" />
+          <Property Type="Int32" Name="id_especialidad" Nullable="true" />
+          <Property Type="Boolean" Name="activo" Nullable="false" />
+          <Property Type="Int32" Name="id_sucursal" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="verunacita_Result">
+          <Property Type="Int32" Name="id_cita" Nullable="false" />
+          <Property Type="Int32" Name="id_cliente" Nullable="false" />
+          <Property Type="Int32" Name="id_vehiculo" Nullable="false" />
+          <Property Type="Int32" Name="id_trabajador" Nullable="false" />
+          <Property Type="Int32" Name="id_cotizacion" Nullable="true" />
+          <Property Type="DateTime" Name="fecha_cita" Nullable="false" />
+          <Property Type="Time" Name="hora_cita" Nullable="false" />
+          <Property Type="String" Name="estado" Nullable="false" MaxLength="15" />
+          <Property Type="String" Name="motivo_cancelacion" Nullable="true" MaxLength="Max" />
+          <Property Type="Int32" Name="cita_anterior" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="veruncliente_Result">
+          <Property Type="Int32" Name="id_cliente" Nullable="false" />
+          <Property Type="Int32" Name="id_usuario" Nullable="false" />
+          <Property Type="String" Name="nombre_completo" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="telefono" Nullable="true" MaxLength="13" />
+          <Property Type="String" Name="direccion" Nullable="true" MaxLength="255" />
+          <Property Type="DateTime" Name="fecha_registro" Nullable="true" />
+          <Property Type="Boolean" Name="activo" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="verunhorario_Result">
+          <Property Type="Int32" Name="id_horario" Nullable="false" />
+          <Property Type="Int32" Name="id_trabajador" Nullable="false" />
+          <Property Type="String" Name="dia_semana" Nullable="false" MaxLength="15" />
+          <Property Type="Time" Name="hora_inicio" Nullable="false" />
+          <Property Type="Time" Name="hora_fin" Nullable="false" />
+          <Property Type="Binary" Name="disponible" Nullable="false" MaxLength="1" />
+        </ComplexType>
+        <ComplexType Name="veruninventario_Result">
+          <Property Type="Int32" Name="id_inventario" Nullable="false" />
+          <Property Type="Int32" Name="id_proveedor" Nullable="false" />
+          <Property Type="String" Name="nombre" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="descripcion" Nullable="true" MaxLength="Max" />
+          <Property Type="Int32" Name="cantidad_stock" Nullable="false" />
+          <Property Type="Decimal" Name="precio_costo" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="precio_venta" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Int32" Name="unidad_medida" Nullable="true" />
+          <Property Type="Int32" Name="stock_minimo" Nullable="false" />
+          <Property Type="Boolean" Name="activo" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="verunsercvicios_Result">
+          <Property Type="Int32" Name="id_servicio" Nullable="false" />
+          <Property Type="String" Name="nombre_servicio" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="descripcion" Nullable="true" MaxLength="Max" />
+          <Property Type="Decimal" Name="precio" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Int32" Name="tiempo_estimado" Nullable="true" />
+          <Property Type="Boolean" Name="activo" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="veruntrabajador_Result">
+          <Property Type="Int32" Name="id_trabajador" Nullable="false" />
+          <Property Type="Int32" Name="id_usuario" Nullable="false" />
+          <Property Type="String" Name="nombre" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="apellidopaterno" Nullable="false" MaxLength="15" />
+          <Property Type="String" Name="apellidomaterno" Nullable="false" MaxLength="15" />
+          <Property Type="String" Name="id_tipo_cargo" Nullable="false" MaxLength="25" />
+          <Property Type="Decimal" Name="pago" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="telefono" Nullable="true" MaxLength="13" />
+          <Property Type="Int32" Name="id_especialidad" Nullable="true" />
+          <Property Type="Boolean" Name="activo" Nullable="false" />
+          <Property Type="Int32" Name="id_sucursal" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="vervehiculo_Result">
+          <Property Type="Int32" Name="id_vehiculo" Nullable="false" />
+          <Property Type="Int32" Name="id_cliente" Nullable="false" />
+          <Property Type="Int32" Name="id_catalogo" Nullable="true" />
+          <Property Type="String" Name="marca" Nullable="false" MaxLength="80" />
+          <Property Type="String" Name="num_serie" Nullable="true" MaxLength="17" />
+          <Property Type="String" Name="color" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="kilometraje" Nullable="false" />
+          <Property Type="DateTime" Name="anio" Nullable="true" />
+          <Property Type="Boolean" Name="activo" Nullable="true" />
+          <Property Type="String" Name="tipo_combustible" Nullable="true" MaxLength="15" />
+        </ComplexType>
+        <ComplexType Name="vervehiculos_Result">
+          <Property Type="Int32" Name="id_vehiculo" Nullable="false" />
+          <Property Type="Int32" Name="Identificacion" Nullable="false" />
+          <Property Type="String" Name="Marca" Nullable="false" MaxLength="80" />
+          <Property Type="String" Name="Color" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Tipo_de_combustible" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="Numero_de_Serie" Nullable="true" MaxLength="17" />
+          <Property Type="String" Name="propietario" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="telefono_propietario" Nullable="true" MaxLength="13" />
+          <Property Type="String" Name="Tipo_de_Vehiculo" Nullable="true" MaxLength="10" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="tallermecanicoModelStoreContainer" CdmEntityContainer="tallermecanicoEntities" >
+          <FunctionImportMapping FunctionImportName="actualizarhorario" FunctionName="tallermecanicoModel.Store.actualizarhorario" />
+          <FunctionImportMapping FunctionImportName="actualizarsucursl" FunctionName="tallermecanicoModel.Store.actualizarsucursl" />
+          <FunctionImportMapping FunctionImportName="agregarinventario" FunctionName="tallermecanicoModel.Store.agregarinventario" />
+          <FunctionImportMapping FunctionImportName="CerrarSesion" FunctionName="tallermecanicoModel.Store.CerrarSesion" />
+          <FunctionImportMapping FunctionImportName="consultarvehiculos" FunctionName="tallermecanicoModel.Store.consultarvehiculos">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.consultarvehiculos_Result">
+                <ScalarProperty Name="id_vehiculo" ColumnName="id_vehiculo" />
+                <ScalarProperty Name="Identificacion" ColumnName="Identificacion" />
+                <ScalarProperty Name="Marca" ColumnName="Marca" />
+                <ScalarProperty Name="Color" ColumnName="Color" />
+                <ScalarProperty Name="Tipo_de_combustible" ColumnName="Tipo de combustible" />
+                <ScalarProperty Name="Numero_de_Serie" ColumnName="Numero de Serie" />
+                <ScalarProperty Name="propietario" ColumnName="propietario" />
+                <ScalarProperty Name="telefono_propietario" ColumnName="telefono_propietario" />
+                <ScalarProperty Name="Tipo_de_Vehiculo" ColumnName="Tipo de Vehiculo" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="crearcita" FunctionName="tallermecanicoModel.Store.crearcita" />
+          <FunctionImportMapping FunctionImportName="crearinventario" FunctionName="tallermecanicoModel.Store.crearinventario" />
+          <FunctionImportMapping FunctionImportName="crearservicio" FunctionName="tallermecanicoModel.Store.crearservicio" />
+          <FunctionImportMapping FunctionImportName="eliminarinventario" FunctionName="tallermecanicoModel.Store.eliminarinventario" />
+          <FunctionImportMapping FunctionImportName="pa_actualizarcliente" FunctionName="tallermecanicoModel.Store.pa_actualizarcliente" />
+          <FunctionImportMapping FunctionImportName="pa_actualizarinventario" FunctionName="tallermecanicoModel.Store.pa_actualizarinventario" />
+          <FunctionImportMapping FunctionImportName="pa_actualizartrbajadores" FunctionName="tallermecanicoModel.Store.pa_actualizartrbajadores" />
+          <FunctionImportMapping FunctionImportName="pa_actualizarvehiculo" FunctionName="tallermecanicoModel.Store.pa_actualizarvehiculo" />
+          <FunctionImportMapping FunctionImportName="pa_crear_cotizacion" FunctionName="tallermecanicoModel.Store.pa_crear_cotizacion" />
+          <FunctionImportMapping FunctionImportName="pa_crear_horario_trabajador" FunctionName="tallermecanicoModel.Store.pa_crear_horario_trabajador" />
+          <FunctionImportMapping FunctionImportName="pa_crearadministrador" FunctionName="tallermecanicoModel.Store.pa_crearadministrador" />
+          <FunctionImportMapping FunctionImportName="pa_crearcliente" FunctionName="tallermecanicoModel.Store.pa_crearcliente" />
+          <FunctionImportMapping FunctionImportName="pa_creartrabajador" FunctionName="tallermecanicoModel.Store.pa_creartrabajador" />
+          <FunctionImportMapping FunctionImportName="pa_crearvehiculos" FunctionName="tallermecanicoModel.Store.pa_crearvehiculos" />
+          <FunctionImportMapping FunctionImportName="paInciodesesion" FunctionName="tallermecanicoModel.Store.paInciodesesion" />
+          <FunctionImportMapping FunctionImportName="sp_ConsultarInventarioDisponible" FunctionName="tallermecanicoModel.Store.sp_ConsultarInventarioDisponible">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.sp_ConsultarInventarioDisponible_Result">
+                <ScalarProperty Name="id_inventario" ColumnName="id_inventario" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="descripcion" ColumnName="descripcion" />
+                <ScalarProperty Name="cantidad_stock" ColumnName="cantidad_stock" />
+                <ScalarProperty Name="precio_venta" ColumnName="precio_venta" />
+                <ScalarProperty Name="stock_minimo" ColumnName="stock_minimo" />
+                <ScalarProperty Name="proveedor" ColumnName="proveedor" />
+                <ScalarProperty Name="unidad_medida" ColumnName="unidad_medida" />
+                <ScalarProperty Name="nivel_stock" ColumnName="nivel_stock" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_CrearCita" FunctionName="tallermecanicoModel.Store.sp_CrearCita">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.sp_CrearCita_Result">
+                <ScalarProperty Name="id_cita" ColumnName="id_cita" />
+                <ScalarProperty Name="mensaje" ColumnName="mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_CrearOrdenTrabajo" FunctionName="tallermecanicoModel.Store.sp_CrearOrdenTrabajo">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.sp_CrearOrdenTrabajo_Result">
+                <ScalarProperty Name="id_orden" ColumnName="id_orden" />
+                <ScalarProperty Name="mensaje" ColumnName="mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_MarcarNotificacionLeida" FunctionName="tallermecanicoModel.Store.sp_MarcarNotificacionLeida" />
+          <FunctionImportMapping FunctionImportName="sp_ObtenerCitasPorFecha" FunctionName="tallermecanicoModel.Store.sp_ObtenerCitasPorFecha">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.sp_ObtenerCitasPorFecha_Result">
+                <ScalarProperty Name="id_cita" ColumnName="id_cita" />
+                <ScalarProperty Name="fecha_cita" ColumnName="fecha_cita" />
+                <ScalarProperty Name="hora_cita" ColumnName="hora_cita" />
+                <ScalarProperty Name="estado" ColumnName="estado" />
+                <ScalarProperty Name="cliente" ColumnName="cliente" />
+                <ScalarProperty Name="telefono_cliente" ColumnName="telefono_cliente" />
+                <ScalarProperty Name="vehiculo_marca" ColumnName="vehiculo_marca" />
+                <ScalarProperty Name="vehiculo_serie" ColumnName="vehiculo_serie" />
+                <ScalarProperty Name="trabajador_nombre" ColumnName="trabajador_nombre" />
+                <ScalarProperty Name="trabajador_apellido" ColumnName="trabajador_apellido" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_ObtenerNotificacionesUsuario" FunctionName="tallermecanicoModel.Store.sp_ObtenerNotificacionesUsuario">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.sp_ObtenerNotificacionesUsuario_Result">
+                <ScalarProperty Name="id_notificacion" ColumnName="id_notificacion" />
+                <ScalarProperty Name="mensaje" ColumnName="mensaje" />
+                <ScalarProperty Name="fecha" ColumnName="fecha" />
+                <ScalarProperty Name="tipo" ColumnName="tipo" />
+                <ScalarProperty Name="leida" ColumnName="leida" />
+                <ScalarProperty Name="canal" ColumnName="canal" />
+                <ScalarProperty Name="estado" ColumnName="estado" />
+                <ScalarProperty Name="horas_transcurridas" ColumnName="horas_transcurridas" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_recalcular_total_orden" FunctionName="tallermecanicoModel.Store.sp_recalcular_total_orden" />
+          <FunctionImportMapping FunctionImportName="sp_SolicitarMaterialInventario" FunctionName="tallermecanicoModel.Store.sp_SolicitarMaterialInventario">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.sp_SolicitarMaterialInventario_Result">
+                <ScalarProperty Name="mensaje" ColumnName="mensaje" />
+                <ScalarProperty Name="subtotal" ColumnName="subtotal" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="todosloshorarios" FunctionName="tallermecanicoModel.Store.todosloshorarios">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.todosloshorarios_Result">
+                <ScalarProperty Name="id_horario" ColumnName="id_horario" />
+                <ScalarProperty Name="id_trabajador" ColumnName="id_trabajador" />
+                <ScalarProperty Name="dia_semana" ColumnName="dia_semana" />
+                <ScalarProperty Name="hora_inicio" ColumnName="hora_inicio" />
+                <ScalarProperty Name="hora_fin" ColumnName="hora_fin" />
+                <ScalarProperty Name="disponible" ColumnName="disponible" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="vercliente" FunctionName="tallermecanicoModel.Store.vercliente">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.vercliente_Result">
+                <ScalarProperty Name="id_cliente" ColumnName="id_cliente" />
+                <ScalarProperty Name="id_usuario" ColumnName="id_usuario" />
+                <ScalarProperty Name="nombre_completo" ColumnName="nombre_completo" />
+                <ScalarProperty Name="telefono" ColumnName="telefono" />
+                <ScalarProperty Name="direccion" ColumnName="direccion" />
+                <ScalarProperty Name="fecha_registro" ColumnName="fecha_registro" />
+                <ScalarProperty Name="activo" ColumnName="activo" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="verhorariostrabajadores" FunctionName="tallermecanicoModel.Store.verhorariostrabajadores">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.verhorariostrabajadores_Result">
+                <ScalarProperty Name="id_horario" ColumnName="id_horario" />
+                <ScalarProperty Name="Nombre_Completo" ColumnName="Nombre Completo" />
+                <ScalarProperty Name="Dia" ColumnName="Dia" />
+                <ScalarProperty Name="Entrada" ColumnName="Entrada" />
+                <ScalarProperty Name="Salida" ColumnName="Salida" />
+                <ScalarProperty Name="disponibilidad" ColumnName="disponibilidad" />
+                <ScalarProperty Name="Cargo" ColumnName="Cargo" />
+                <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+                <ScalarProperty Name="sucursal" ColumnName="sucursal" />
+                <ScalarProperty Name="activo" ColumnName="activo" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="verhorariotrabajador" FunctionName="tallermecanicoModel.Store.verhorariotrabajador">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.verhorariotrabajador_Result">
+                <ScalarProperty Name="id_trabajador" ColumnName="id_trabajador" />
+                <ScalarProperty Name="id_usuario" ColumnName="id_usuario" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="apellidopaterno" ColumnName="apellidopaterno" />
+                <ScalarProperty Name="apellidomaterno" ColumnName="apellidomaterno" />
+                <ScalarProperty Name="id_tipo_cargo" ColumnName="id_tipo_cargo" />
+                <ScalarProperty Name="pago" ColumnName="pago" />
+                <ScalarProperty Name="telefono" ColumnName="telefono" />
+                <ScalarProperty Name="id_especialidad" ColumnName="id_especialidad" />
+                <ScalarProperty Name="activo" ColumnName="activo" />
+                <ScalarProperty Name="id_sucursal" ColumnName="id_sucursal" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="verpagos" FunctionName="tallermecanicoModel.Store.verpagos">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.verpagos_Result">
+                <ScalarProperty Name="Identificacion" ColumnName="Identificacion" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Metodo_de_pago" ColumnName="Metodo de pago" />
+                <ScalarProperty Name="Tipo_de_pago" ColumnName="Tipo de pago" />
+                <ScalarProperty Name="Monto" ColumnName="Monto" />
+                <ScalarProperty Name="Saldo_pendiente" ColumnName="Saldo pendiente" />
+                <ScalarProperty Name="estatus" ColumnName="estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="vertrabajadores" FunctionName="tallermecanicoModel.Store.vertrabajadores">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.vertrabajadores_Result">
+                <ScalarProperty Name="id_trabajador" ColumnName="id_trabajador" />
+                <ScalarProperty Name="id_usuario" ColumnName="id_usuario" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="apellidopaterno" ColumnName="apellidopaterno" />
+                <ScalarProperty Name="apellidomaterno" ColumnName="apellidomaterno" />
+                <ScalarProperty Name="id_tipo_cargo" ColumnName="id_tipo_cargo" />
+                <ScalarProperty Name="pago" ColumnName="pago" />
+                <ScalarProperty Name="telefono" ColumnName="telefono" />
+                <ScalarProperty Name="id_especialidad" ColumnName="id_especialidad" />
+                <ScalarProperty Name="activo" ColumnName="activo" />
+                <ScalarProperty Name="id_sucursal" ColumnName="id_sucursal" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="verunacita" FunctionName="tallermecanicoModel.Store.verunacita">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.verunacita_Result">
+                <ScalarProperty Name="id_cita" ColumnName="id_cita" />
+                <ScalarProperty Name="id_cliente" ColumnName="id_cliente" />
+                <ScalarProperty Name="id_vehiculo" ColumnName="id_vehiculo" />
+                <ScalarProperty Name="id_trabajador" ColumnName="id_trabajador" />
+                <ScalarProperty Name="id_cotizacion" ColumnName="id_cotizacion" />
+                <ScalarProperty Name="fecha_cita" ColumnName="fecha_cita" />
+                <ScalarProperty Name="hora_cita" ColumnName="hora_cita" />
+                <ScalarProperty Name="estado" ColumnName="estado" />
+                <ScalarProperty Name="motivo_cancelacion" ColumnName="motivo_cancelacion" />
+                <ScalarProperty Name="cita_anterior" ColumnName="cita_anterior" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="veruncliente" FunctionName="tallermecanicoModel.Store.veruncliente">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.veruncliente_Result">
+                <ScalarProperty Name="id_cliente" ColumnName="id_cliente" />
+                <ScalarProperty Name="id_usuario" ColumnName="id_usuario" />
+                <ScalarProperty Name="nombre_completo" ColumnName="nombre_completo" />
+                <ScalarProperty Name="telefono" ColumnName="telefono" />
+                <ScalarProperty Name="direccion" ColumnName="direccion" />
+                <ScalarProperty Name="fecha_registro" ColumnName="fecha_registro" />
+                <ScalarProperty Name="activo" ColumnName="activo" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="verunhorario" FunctionName="tallermecanicoModel.Store.verunhorario">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.verunhorario_Result">
+                <ScalarProperty Name="id_horario" ColumnName="id_horario" />
+                <ScalarProperty Name="id_trabajador" ColumnName="id_trabajador" />
+                <ScalarProperty Name="dia_semana" ColumnName="dia_semana" />
+                <ScalarProperty Name="hora_inicio" ColumnName="hora_inicio" />
+                <ScalarProperty Name="hora_fin" ColumnName="hora_fin" />
+                <ScalarProperty Name="disponible" ColumnName="disponible" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="veruninventario" FunctionName="tallermecanicoModel.Store.veruninventario">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.veruninventario_Result">
+                <ScalarProperty Name="id_inventario" ColumnName="id_inventario" />
+                <ScalarProperty Name="id_proveedor" ColumnName="id_proveedor" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="descripcion" ColumnName="descripcion" />
+                <ScalarProperty Name="cantidad_stock" ColumnName="cantidad_stock" />
+                <ScalarProperty Name="precio_costo" ColumnName="precio_costo" />
+                <ScalarProperty Name="precio_venta" ColumnName="precio_venta" />
+                <ScalarProperty Name="unidad_medida" ColumnName="unidad_medida" />
+                <ScalarProperty Name="stock_minimo" ColumnName="stock_minimo" />
+                <ScalarProperty Name="activo" ColumnName="activo" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="verunsercvicios" FunctionName="tallermecanicoModel.Store.verunsercvicios">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.verunsercvicios_Result">
+                <ScalarProperty Name="id_servicio" ColumnName="id_servicio" />
+                <ScalarProperty Name="nombre_servicio" ColumnName="nombre_servicio" />
+                <ScalarProperty Name="descripcion" ColumnName="descripcion" />
+                <ScalarProperty Name="precio" ColumnName="precio" />
+                <ScalarProperty Name="tiempo_estimado" ColumnName="tiempo_estimado" />
+                <ScalarProperty Name="activo" ColumnName="activo" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="veruntrabajador" FunctionName="tallermecanicoModel.Store.veruntrabajador">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.veruntrabajador_Result">
+                <ScalarProperty Name="id_trabajador" ColumnName="id_trabajador" />
+                <ScalarProperty Name="id_usuario" ColumnName="id_usuario" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="apellidopaterno" ColumnName="apellidopaterno" />
+                <ScalarProperty Name="apellidomaterno" ColumnName="apellidomaterno" />
+                <ScalarProperty Name="id_tipo_cargo" ColumnName="id_tipo_cargo" />
+                <ScalarProperty Name="pago" ColumnName="pago" />
+                <ScalarProperty Name="telefono" ColumnName="telefono" />
+                <ScalarProperty Name="id_especialidad" ColumnName="id_especialidad" />
+                <ScalarProperty Name="activo" ColumnName="activo" />
+                <ScalarProperty Name="id_sucursal" ColumnName="id_sucursal" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="vervehiculo" FunctionName="tallermecanicoModel.Store.vervehiculo">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.vervehiculo_Result">
+                <ScalarProperty Name="id_vehiculo" ColumnName="id_vehiculo" />
+                <ScalarProperty Name="id_cliente" ColumnName="id_cliente" />
+                <ScalarProperty Name="id_catalogo" ColumnName="id_catalogo" />
+                <ScalarProperty Name="marca" ColumnName="marca" />
+                <ScalarProperty Name="num_serie" ColumnName="num_serie" />
+                <ScalarProperty Name="color" ColumnName="color" />
+                <ScalarProperty Name="kilometraje" ColumnName="kilometraje" />
+                <ScalarProperty Name="anio" ColumnName="anio" />
+                <ScalarProperty Name="activo" ColumnName="activo" />
+                <ScalarProperty Name="tipo_combustible" ColumnName="tipo_combustible" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="vervehiculos" FunctionName="tallermecanicoModel.Store.vervehiculos">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="tallermecanicoModel.vervehiculos_Result">
+                <ScalarProperty Name="id_vehiculo" ColumnName="id_vehiculo" />
+                <ScalarProperty Name="Identificacion" ColumnName="Identificacion" />
+                <ScalarProperty Name="Marca" ColumnName="Marca" />
+                <ScalarProperty Name="Color" ColumnName="Color" />
+                <ScalarProperty Name="Tipo_de_combustible" ColumnName="Tipo de combustible" />
+                <ScalarProperty Name="Numero_de_Serie" ColumnName="Numero de Serie" />
+                <ScalarProperty Name="propietario" ColumnName="propietario" />
+                <ScalarProperty Name="telefono_propietario" ColumnName="telefono_propietario" />
+                <ScalarProperty Name="Tipo_de_Vehiculo" ColumnName="Tipo de Vehiculo" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

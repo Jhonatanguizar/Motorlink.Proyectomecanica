@@ -1,0 +1,42 @@
+﻿@model Motorlink.Proyectomecanica.Models.veruntrabajador_Result
+@{
+    ViewBag.Title = "Detalle del Trabajador";
+}
+
+<div class="content-area">
+    <div class="section-header">
+        <h1>Detalle del trabajador</h1>
+        @Html.ActionLink("← Volver a trabajadores", "Index", "Trabajadores", null, new { @class = "btn btn-secondary btn-sm" })
+    </div>
+
+    <div class="dashboard-card">
+        <div class="field-row">
+            <span class="field-label">ID</span>
+            <span class="field-value">@Model.id_trabajador</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Nombre</span>
+            <span class="field-value">@Model.nombre</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Apellido paterno</span>
+            <span class="field-value">@Model.apellidopaterno</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Apellido materno</span>
+            <span class="field-value">@Model.apellidomaterno</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Teléfono</span>
+            <span class="field-value">@Model.telefono</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Cargo</span>
+            <span class="field-value">@Model.id_tipo_cargo</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Pago</span>
+            <span class="field-value">$@Model.pago.ToString("N2")</span>
+        </div>
+    </div>
+</div>

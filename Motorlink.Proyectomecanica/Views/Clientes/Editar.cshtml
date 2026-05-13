@@ -1,0 +1,67 @@
+﻿@model Motorlink.Proyectomecanica.Models.ActualizarClienteVM
+@{
+    ViewBag.Title = "Editar Cliente";
+    var rol = Convert.ToInt32(Session["Rol"]);
+}
+
+<div class="content-area">
+    <div class="dashboard-card">
+        <div class="section-header">
+            @if (rol == 3)
+            {@Html.ActionLink("← Volver a clientes", "Index", "Clientes", null, new { @class = "btn btn-secondary btn-sm" })}
+            <h1>Editar cliente</h1>
+
+        </div>
+
+        @using (Html.BeginForm("Editar", "Clientes", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-grid" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.Id)
+
+            <!-- Badge con ID -->
+            <div class="id-badge">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+                Cliente #@Model.Id
+            </div>
+
+            <!-- Nombre -->
+            <div class="form-group full">
+                @Html.LabelFor(m => m.Nombre_completo, "Nombre completo", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.Nombre_completo, new { placeholder = "Nombre del cliente", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Nombre_completo, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Teléfono -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.Telefono, "Teléfono", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.Telefono, new { placeholder = "555-0000", type = "tel", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Telefono, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Dirección -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.Direccion, "Dirección", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.Direccion, new { placeholder = "Calle, número, ciudad", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Direccion, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Botones -->
+    <div class="form-actions">
+        @if ( rol == 3)
+        {
+            @Html.ActionLink("Cancelar", "Index", "Clientes", null, new { @class = "btn btn-secondary" })
+        }
+
+
+
+
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    </div>
+        }
+    </div>
+</div>
+
+

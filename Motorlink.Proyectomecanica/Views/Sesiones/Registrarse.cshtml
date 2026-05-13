@@ -1,0 +1,253 @@
+﻿@model Motorlink.Proyectomecanica.Models.CrearClienteVM
+@{
+    ViewBag.Title = "Registrarse";
+    Layout = null;
+}
+
+<body class="login-page">
+
+    <div class="login-container">
+        <div class="login-card">
+
+            <div class="login-header">
+                <h1>Crear Cuenta</h1>
+                <p>Regístrate para gestionar tus servicios</p>
+            </div>
+
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+            @using (Html.BeginForm("Registrarse", "Sesiones", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="login-form">
+
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control", placeholder = "Tu nombre completo" })
+                        @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        @Html.TextBoxFor(m => m.Correo_electronico, new { @class = "form-control", type = "email", placeholder = "tu@email.com" })
+                        @Html.ValidationMessageFor(m => m.Correo_electronico, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        @Html.TextBoxFor(m => m.Telefono, new { @class = "form-control", type = "tel", placeholder = "+52 9611234567" })
+                        @Html.ValidationMessageFor(m => m.Telefono, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dirección</label>
+                        @Html.TextBoxFor(m => m.Direccion, new { @class = "form-control", placeholder = "Tu dirección" })
+                        @Html.ValidationMessageFor(m => m.Direccion, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        @Html.PasswordFor(m => m.Contrasena, new { @class = "form-control", placeholder = "••••••••" })
+                        @Html.ValidationMessageFor(m => m.Contrasena, "", new { @class = "text-danger" })
+                    </div>
+
+                    <button type="submit" class="btn-login">Registrarse</button>
+                </div>
+            }
+
+            <div class="login-footer">
+                <p>¿Ya tienes cuenta?</p>
+                <a href="@Url.Action("Index", "Sesiones")">Iniciar Sesión</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+
+<style>
+    body.login-page {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+    }
+
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .login-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 450px;
+        padding: 40px;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+        .login-header h1 {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .login-header p {
+            color: #666;
+            margin: 10px 0 0 0;
+            font-size: 0.95rem;
+        }
+
+    .login-form {
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+    .form-group.checkbox {
+        display: flex;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+        .form-group.checkbox input {
+            margin-right: 10px;
+            width: auto;
+        }
+
+        .form-group.checkbox label {
+            margin: 0;
+            display: inline;
+        }
+
+    .btn-login {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+    .login-footer {
+        text-align: center;
+        margin: 20px 0;
+        padding: 20px 0;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+    }
+
+        .login-footer p {
+            margin: 10px 0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .login-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+            .login-footer a:hover {
+                color: #764ba2;
+            }
+
+    .demo-users {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 20px;
+    }
+
+        .demo-users h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .demo-users p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+    .alert {
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+        border: 1px solid;
+    }
+
+    .alert-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+        border-color: #f5c6cb;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border-color: #c3e6cb;
+    }
+
+    .text-danger {
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 5px;
+        display: block;
+    }
+</style>

@@ -1,0 +1,68 @@
+﻿@model Motorlink.Proyectomecanica.Models.PagosClienteLista
+@{
+    ViewBag.Title = "Pagos por Cliente";
+}
+
+<div class="content-area">
+    <div class="section-header">
+        <h1>Pagos del cliente</h1>
+    </div>
+
+    <div class="dashboard-card">
+        @using (Html.BeginForm("PorCliente", "Pagos", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            if (!Model.Any())
+            {
+                <div class="empty-state">
+                    <svg width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <p>No se encontraron pagos para este cliente.</p>
+                </div>
+            }
+            else
+            {
+                <table class="payments-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Método</th>
+                            <th>Fecha</th>
+                            <th>Monto</th>
+                            <th>Saldo Pendiente</th>
+                            <th>Estatus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model)
+                        {
+                            <tr>
+                                <td>@c.Identificacion</td>
+                                <td class="td-muted">@c.Metodo_de_pago</td>
+                                <td>@(c.Fecha != null ? c.Fecha.ToString("dd/MM/yyyy") : "—")</td>
+                                <td class="td-precio">$@c.Monto.ToString("N2")</td>
+                                <td class="td-muted">$@c.Saldo_pendiente.ToString("N2")</td>
+                                <td>
+                                    @if (c.estatus == "Pagado")
+                                    {
+                                        <span class="badge status-completado">Pagado</span>
+                                    }
+                                    else if (c.estatus == "Pendiente")
+                                    {
+                                        <span class="badge status-en-progreso">Pendiente</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge status-cancelado">@c.estatus</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        }
+    </div>
+</div>
+

@@ -1,0 +1,40 @@
+﻿@model Motorlink.Proyectomecanica.Models.ClientesLista
+@{
+    ViewBag.Title = "Clientes";
+}
+
+<div class="content-area">
+    <div class="section-header">
+        <h1>Listado de clientes</h1>
+        @Html.ActionLink("Crear cliente", "Crear", "Clientes", null, new { @class = "btn btn-primary btn-sm" })
+    </div>
+
+    <div class="dashboard-card">
+        @using (Html.BeginForm("Index", "Sesiones", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            <table class="clients-table">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Dirección</th>
+                        <th>Activo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td>@c.id_cliente</td>
+                            <td>@c.nombre_completo</td>
+                            <td>@c.telefono</td>
+                            <td>@c.direccion</td>
+                            <td>@c.activo </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

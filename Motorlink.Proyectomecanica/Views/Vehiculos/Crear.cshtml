@@ -1,0 +1,80 @@
+﻿@model Motorlink.Proyectomecanica.Models.CrearVehiculoVM
+@{
+    ViewBag.Title = "Registrar Vehículo";
+}
+
+<div class="content-area">
+    <div class="section-header">
+        <h1>Registrar vehículo</h1>
+        @Html.ActionLink("← Volver al cliente", "PorCliente", "Vehiculos", new { idCliente = Model.id_cliente }, new { @class = "btn btn-secondary btn-sm" })
+    </div>
+
+    <div class="dashboard-card">
+        @using (Html.BeginForm("Crear", "Vehiculos", FormMethod.Post, new { @class = "form-grid" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <!-- ID Cliente -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.id_cliente, "ID Cliente", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.id_cliente, new { type = "number", placeholder = "Ej. 12", min = "1", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.id_cliente, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- ID Catálogo -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.id_catalogo, "ID Catálogo", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.id_catalogo, new { type = "number", placeholder = "Ej. 1", min = "1", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.id_catalogo, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Marca -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.marca, "Marca", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.marca, new { placeholder = "Ej. Nissan", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.marca, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Número de serie -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.num_serie, "Número de serie", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.num_serie, new { placeholder = "VIN único", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.num_serie, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Color -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.color, "Color", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.color, new { placeholder = "Ej. Rojo", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.color, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Kilometraje -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.Kilometraje, "Kilometraje", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.Kilometraje, new { type = "number", placeholder = "Ej. 25000", min = "0", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Kilometraje, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Año -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.anio, "Año", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.anio, "{0:yyyy-MM-dd}", new { type = "date", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.anio, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Tipo de combustible -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.tipo_combustible, "Tipo de combustible", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.tipo_combustible, new { placeholder = "Ej. Gasolina, Diesel, Eléctrico", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.tipo_combustible, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Botones -->
+            <div class="form-actions">
+                @Html.ActionLink("Cancelar", "PorCliente", "Vehiculos", new { idCliente = Model.id_cliente }, new { @class = "btn btn-secondary" })
+                <button type="submit" class="btn btn-primary">Registrar vehículo</button>
+            </div>
+        }
+    </div>
+</div>

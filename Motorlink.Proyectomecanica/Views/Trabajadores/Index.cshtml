@@ -1,0 +1,57 @@
+﻿@model Motorlink.Proyectomecanica.Models.TrabajadoresLista
+@{
+    ViewBag.Title = "Trabajadores";
+}
+
+<div class="content-area">
+    <div class="section-header">
+        <h1>Listado de trabajadores</h1>
+        @Html.ActionLink("+ Nuevo trabajador", "Crear", "Trabajadores", null, new { @class = "btn btn-primary btn-sm" })
+    </div>
+
+    <div class="dashboard-card">
+        @if (!Model.Trabajadores.Any())
+        {
+            <div class="empty-state">
+                <svg width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+                    <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+                    <path d="M16 3H8l-2 4h12l-2-4z" />
+                </svg>
+                <p>No hay trabajadores registrados.</p>
+            </div>
+        }
+        else
+        {
+            <table class="employees-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido paterno</th>
+                        <th>Apellido materno</th>
+                        <th>Teléfono</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.Trabajadores)
+                    {
+                        <tr>
+                            <td>@t.id_trabajador</td>
+                            <td>@t.nombre</td>
+                            <td>@t.apellidopaterno</td>
+                            <td>@t.apellidomaterno</td>
+                            <td>@t.telefono</td>
+                            <td>
+                                <div class="actions">
+                                    @Html.ActionLink("Detalle", "Detalle", new { id = t.id_trabajador }, new { @class = "btn btn-secondary btn-sm" })
+                                    @Html.ActionLink("Editar", "Editar", new { id = t.id_trabajador }, new { @class = "btn btn-primary btn-sm" })
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

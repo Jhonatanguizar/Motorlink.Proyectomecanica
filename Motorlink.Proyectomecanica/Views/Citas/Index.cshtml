@@ -1,0 +1,63 @@
+﻿@model Motorlink.Proyectomecanica.Models.CitasLista
+@{
+    ViewBag.Title = "Citas";
+}
+
+<div class="content-area">
+    <div class="section-header">
+        <h1>Listado de citas</h1>
+        @Html.ActionLink("Crear cita", "Crear", "Citas", null, new { @class = "btn btn-primary btn-sm" })
+    </div>
+
+    <!-- Filtro -->
+    @using (Html.BeginForm("Index", "Citas", FormMethod.Get, new { @class = "filter-bar" }))
+    {
+        <input type="date" name="fecha"
+               value="@(ViewBag.Fecha != null ? ((DateTime)ViewBag.Fecha).ToString("yyyy-MM-dd") : "")" />
+
+        <input type="number" name="idTrabajador" placeholder="Ej. 3"
+               value="@ViewBag.IdTrabajador" min="1" />
+
+        <select name="estado">
+            <option value="">— Todos —</option>
+            <option value="Cita" @(ViewBag.Estado == "Cita" ? "selected" : "")>Cita</option>
+            <option value="Completada" @(ViewBag.Estado == "Completada" ? "selected" : "")>Completada</option>
+            <option value="Cancelada" @(ViewBag.Estado == "Cancelada" ? "selected" : "")>Cancelada</option>
+        </select>
+
+        <button type="submit" class="btn btn-secondary">Filtrar</button>
+        <a href="@Url.Action("Index", "Citas")" class="btn btn-danger btn-sm">Limpiar</a>
+    }
+
+    <!-- Tabla -->
+    <div class="dashboard-card">
+        <table class="appointments-table">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Trabajador</th>
+                    <th>Vehículo</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td>@c.id_cita</td>
+                        <td>@(c.fecha_cita != null ? c.fecha_cita.ToString("dd/MM/yyyy") : "—")</td>
+                        <td>@(c.hora_cita != null ? c.hora_cita.ToString(@"hh\:mm") : "—")</td>
+                        <td class="td-muted">@c.trabajador_nombre</td>
+                        <td class="td-muted">@c.vehiculo_serie</td>
+                        <td>
+                            <span class="badge status-@(c.estado.ToLower())">@c.estado</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

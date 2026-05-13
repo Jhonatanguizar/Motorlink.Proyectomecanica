@@ -1,0 +1,78 @@
+﻿@model Motorlink.Proyectomecanica.Models.HorarioTLista
+@{
+    ViewBag.Title = "Horario del Trabajador";
+}
+
+<div class="content-area">
+    <div class="section-header">
+        <h1>Horario del trabajador</h1>
+        @Html.ActionLink("← Volver a horarios", "Index", "Horarios", null, new { @class = "btn btn-secondary btn-sm" })
+    </div>
+
+    @if (Model == null || !Model.HorarioT.Any())
+    {
+        <div class="empty-state">
+            <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <p>No se encontró horario para este trabajador.</p>
+        </div>
+    }
+    else
+    {
+        var trabajador = Model.HorarioT.First();
+
+        <!-- Perfil del trabajador -->
+        <div class="dashboard-card worker-profile" style="margin-bottom:20px;">
+            <div class="worker-avatar">
+                @(trabajador.nombre != null ? trabajador.nombre.Substring(0, 1).ToUpper() : "?")
+            </div>
+            <div>
+                <div class="worker-name">@trabajador.nombre</div>
+                <div class="worker-sub">@Model.TotalRegistros turno(s) asignado(s)</div>
+            </div>
+        </div>
+
+        <!-- Iteración de turnos -->
+        foreach (var h in Model.HorarioT)
+        {
+            <div class="dashboard-card detail-card" style="margin-bottom:16px;">
+                <div class="time-banner">
+                    <div class="time-block">
+                        <div class="time-label">Inicio</div>
+                        <div class="time-value">
+                            @(h.hora_inicio != null ? h.hora_inicio.ToString(@"hh\:mm") : "--:--")
+                        </div>
+                    </div>
+                    <div class="time-sep">→</div>
+                    <div class="time-block">
+                        <div class="time-label">Fin</div>
+                        <div class="time-value">
+                            @(h.hora_fin != null ? h.hora_fin.ToString(@"hh\:mm") : "--:--")
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <span class="field-label">ID Horario</span>
+                    <span class="field-value" style="font-family:monospace;color:var(--text-muted);">@h.id_horario</span>
+                </div>
+                <div class="field-row">
+                    <span class="field-label">Día</span>
+                    <span class="field-value"><span class="badge">@h.dia_semana ?? "—"</span></span>
+                </div>
+                <div class="field-row">
+                    <span class="field-label">Disponible</span>
+                    <span class="field-value"><span class="badge">@h.disponible ?? "—"</span></span><
+</div>
+
+                <div class="field-row" style="border-bottom:none;">
+                    @Html.ActionLink("Editar turno", "Editar", new { id = h.id_horario }, new { @class = "btn btn-primary btn-sm" })
+                </div>
+            </div>
+        }
+    }
+</div>
+

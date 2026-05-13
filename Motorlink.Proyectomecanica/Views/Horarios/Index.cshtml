@@ -1,0 +1,49 @@
+﻿@model Motorlink.Proyectomecanica.Models.HorariosLista
+@{
+    ViewBag.Title = "Horarios";
+}
+
+<div class="content-area">
+    <div class="section-header">
+        <h1>Listado de horarios</h1>
+        @Html.ActionLink("Crear horario", "Crear", "Horarios", null, new { @class = "btn btn-primary btn-sm" })
+    </div>
+
+    <div class="dashboard-card">
+        @using (Html.BeginForm("Index", "Horarios", FormMethod.Get))
+        {
+            <table class="employees-table">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Trabajador</th>
+                        <th>Día</th>
+                        <th>Hora inicio</th>
+                        <th>Hora fin</th>
+                        <th>Disponible</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in Model)
+                    {
+                        <tr>
+                            <td>@h.id_horario</td>
+                            <td>@h.id_trabajador</td>
+                            <td><span class="badge">@h.dia_semana ?? "—"</span></td>
+                            <td>@(h.hora_inicio != null ? h.hora_inicio.ToString(@"hh\:mm") : "—")</td>
+                            <td>@(h.hora_fin != null ? h.hora_fin.ToString(@"hh\:mm") : "—")</td>
+                            <td>@h.disponible </td>
+                            <td>
+                                <div class="actions">
+                                    @Html.ActionLink("Ver", "Detalle", new { id = h.id_horario }, new { @class = "btn btn-secondary btn-sm" })
+                                    @Html.ActionLink("Editar", "Editar", new { id = h.id_horario }, new { @class = "btn btn-primary btn-sm" })
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

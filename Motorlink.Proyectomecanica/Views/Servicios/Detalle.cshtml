@@ -1,0 +1,47 @@
+﻿@model Motorlink.Proyectomecanica.Models.verunsercvicios_Result
+@{
+    ViewBag.Title = "Detalle del Servicio";
+}
+
+<div class="content-area">
+    <div class="section-header">
+        <h1>Detalle del servicio</h1>
+        @Html.ActionLink("← Volver a servicios", "Index", "Servicios", null, new { @class = "btn btn-secondary btn-sm" })
+    </div>
+
+    <div class="dashboard-card">
+        <div class="field-row">
+            <span class="field-label">ID</span>
+            <span class="field-value">@Model.id_servicio</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Nombre</span>
+            <span class="field-value">@Model.nombre_servicio</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Descripción</span>
+            <span class="field-value">@Model.descripcion</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Precio</span>
+            <span class="field-value">$@Model.precio.ToString("N2")</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Tiempo estimado</span>
+            <span class="field-value">@Model.tiempo_estimado</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Activo</span>
+            <span class="field-value">
+                @if (Model.activo)
+                {
+                    <span class="badge status-completado">Sí</span>
+                }
+                else
+                {
+                    <span class="badge status-cancelado">No</span>
+                }
+            </span>
+        </div>
+    </div>
+</div>

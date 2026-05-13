@@ -1,0 +1,66 @@
+﻿@model Motorlink.Proyectomecanica.Models.NotificacionesLista
+@{
+    ViewBag.Title = "Notificaciones por Usuario";
+}
+
+<div class="content-area">
+    <div class="section-header">
+        <h1>Notificaciones</h1>
+    </div>
+
+    <div class="dashboard-card">
+        @using (Html.BeginForm("PorCliente", "Notificaciones", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            if (!Model.Any())
+            {
+                <div class="empty-state">
+                    <svg width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <p>No se encontraron notificaciones para este usuario.</p>
+                </div>
+            }
+            else
+            {
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Mensaje</th>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Canal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model)
+                        {
+                            <tr>
+                                <td>@c.id_notificacion</td>
+                                <td class="td-muted">@c.mensaje</td>
+                                <td>@(c.fecha != null ? c.fecha.ToString("dd/MM/yyyy") : "—")</td>
+                                <td>
+                                    @if (c.tipo == "Alerta")
+                                    {
+                                        <span class="badge status-cancelado">Alerta</span>
+                                    }
+                                    else if (c.tipo == "Info")
+                                    {
+                                        <span class="badge status-completado">Info</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge">@c.tipo</span>
+                                    }
+                                </td>
+                                <td class="td-muted">@c.canal</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        }
+    </div>
+</div>
+

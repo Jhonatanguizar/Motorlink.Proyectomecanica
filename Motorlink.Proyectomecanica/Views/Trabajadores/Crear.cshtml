@@ -1,0 +1,83 @@
+﻿@model Motorlink.Proyectomecanica.Models.CrearTrabajadorVM
+@{
+    ViewBag.Title = "Crear Trabajador";
+}
+
+<div class="content-area">
+    <div class="section-header">
+        <h1>Crear trabajador</h1>
+        @Html.ActionLink("← Volver a trabajadores", "Index", "Trabajadores", null, new { @class = "btn btn-secondary btn-sm" })
+    </div>
+
+    <div class="dashboard-card">
+        @using (Html.BeginForm("Crear", "Trabajadores", FormMethod.Post, new { @class = "form-grid" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <!-- Correo -->
+            <div class="form-group full">
+                @Html.LabelFor(m => m.CorreoElectronico, "Correo electrónico", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.CorreoElectronico, new { placeholder = "ejemplo@correo.com", type = "email", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.CorreoElectronico, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Contraseña -->
+            <div class="form-group full">
+                @Html.LabelFor(m => m.Contrasena, "Contraseña", new { @class = "control-label" })
+                @Html.PasswordFor(m => m.Contrasena, new { placeholder = "********", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Contrasena, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Nombre -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.Nombre, "Nombre", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.Nombre, new { placeholder = "Nombre", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Apellido paterno -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.ApellidoPaterno, "Apellido paterno", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.ApellidoPaterno, new { placeholder = "Apellido paterno", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.ApellidoPaterno, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Apellido materno -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.ApellidoMaterno, "Apellido materno", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.ApellidoMaterno, new { placeholder = "Apellido materno", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.ApellidoMaterno, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Tipo de cargo -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.IdTipoCargo, "Tipo de cargo", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.IdTipoCargo, new { placeholder = "Ej. Mecánico", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.IdTipoCargo, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Pago -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.Pago, "Pago", new { @class = "control-label" })
+                <div class="input-prefix">
+                    <span>$</span>
+                    @Html.TextBoxFor(m => m.Pago, new { type = "number", placeholder = "0.00", min = "0", step = "0.01", @class = "form-control" })
+                </div>
+                @Html.ValidationMessageFor(m => m.Pago, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Teléfono -->
+            <div class="form-group">
+                @Html.LabelFor(m => m.Telefono, "Teléfono", new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.Telefono, new { placeholder = "555-0000", type = "tel", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Telefono, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Botones -->
+            <div class="form-actions">
+                @Html.ActionLink("Cancelar", "Index", "Trabajadores", null, new { @class = "btn btn-secondary" })
+                <button type="submit" class="btn btn-primary">Crear trabajador</button>
+            </div>
+        }
+    </div>
+</div>
